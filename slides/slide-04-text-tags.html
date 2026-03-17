@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>04. 텍스트 태그</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">04</span>
+            <div>
+              <h1>텍스트 태그 – 제목과 문단</h1>
+              <p class="app-subtitle">
+                문서를 여러 단락으로 나누고, 중요한 부분을 강조하기 위해 사용하는 기본 텍스트 태그들을 실습합니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li><code>&lt;h1&gt;~&lt;h6&gt;</code> 의 계층 구조.</li>
+                <li><code>&lt;p&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code> 의 용도.</li>
+                <li>“모양” 만이 아니라, <strong>의미(시맨틱)</strong> 도 함께 담긴다는 점.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">여러 단계의 제목과 강조 텍스트</div>
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <h1 style="font-size: 22px; margin-bottom: 4px">h1: 문서의 가장 큰 제목</h1>
+                  <h2 style="font-size: 18px; margin-bottom: 4px">h2: 섹션 제목</h2>
+                  <h3 style="font-size: 15px; margin-bottom: 4px">h3: 소제목</h3>
+                  <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px">
+                    이 문장은 <code>&lt;p&gt;</code> 태그로 감싼 일반 문단입니다.
+                    그 안에서 <strong>&lt;strong&gt;은 진짜로 중요한 내용</strong> 을,
+                    <em>&lt;em&gt;은 말투를 살짝 강조</em> 할 때 사용합니다.
+                  </p>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="html">HTML</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">실제로 방금 본 화면의 HTML 구조입니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="html">
+                      <pre><code>&lt;h1&gt;웹 프로그래밍 입문&lt;/h1&gt;
+&lt;h2&gt;1주차: HTML 기초&lt;/h2&gt;
+&lt;h3&gt;텍스트 태그 연습&lt;/h3&gt;
+
+&lt;p&gt;
+  이 문장은 일반 문단입니다.
+  &lt;strong&gt;strong 태그는 정말 중요한 부분&lt;/strong&gt;을,
+  &lt;em&gt;em 태그는 살짝 강조하고 싶은 부분&lt;/em&gt;에 씁니다.
+&lt;/p&gt;</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  이제 텍스트뿐 아니라, 다른 페이지로 이동하거나 이미지를 보여주는
+                  <strong>링크/이미지 태그</strong> 를 살펴보겠습니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-04-text-tags.html");
+        setupPrevNext("slide-04-text-tags.html");
+      });
+    </script>
+  </body>
+</html>
+

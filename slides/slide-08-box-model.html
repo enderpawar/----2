@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>08. 박스 모델</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">08</span>
+            <div>
+              <h1>박스 모델 – margin / border / padding</h1>
+              <p class="app-subtitle">
+                하나의 박스에 여백을 조금씩 늘려 보면서, margin / border / padding 이 어디에 적용되는지 확인합니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li>content / padding / border / margin 의 위치 관계.</li>
+                <li>padding 은 박스 안쪽 여백, margin 은 바깥 여백이라는 감각.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">버튼을 눌러 여백값 바꿔 보기</div>
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <div id="box-demo" style="margin: 8px; padding: 8px; border: 2px solid #3b82f6; border-radius: 12px">
+                    <div
+                      style="
+                        background: rgba(59, 130, 246, 0.25);
+                        border-radius: 8px;
+                        padding: 8px;
+                        font-size: 13px;
+                      "
+                    >
+                      content 영역
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 12px">
+                    <button class="btn" type="button" onclick="updateBox('padding')">padding 늘리기</button>
+                    <button class="btn" type="button" onclick="updateBox('margin')">margin 늘리기</button>
+                    <button class="btn" type="button" onclick="resetBox()">초기화</button>
+                  </div>
+                  <p id="box-info" style="margin-top: 6px; font-size: 12px; color: var(--text-muted)">
+                    margin: 8px, padding: 8px
+                  </p>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="css">CSS</button>
+                      <button class="code-tab" type="button" data-code-tab="js">JS</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">여백 값을 JS 로 바꾸면서 설명합니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="css">
+                      <pre><code>#box-demo {
+  margin: 8px;
+  padding: 8px;
+  border: 2px solid #3b82f6;
+}</code></pre>
+                    </div>
+                    <div class="code-block" data-lang="js">
+                      <pre><code>let marginValue = 8;
+let paddingValue = 8;
+
+function updateBox(type) {
+  if (type === "margin") marginValue += 4;
+  if (type === "padding") paddingValue += 4;
+  const box = document.getElementById("box-demo");
+  box.style.margin = marginValue + "px";
+  box.style.padding = paddingValue + "px";
+}</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  이제 여러 박스를 가로 방향으로 자연스럽게 배치하는
+                  <strong>Flex 레이아웃</strong> 을 살펴보겠습니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      let marginValue = 8;
+      let paddingValue = 8;
+      function updateBox(type) {
+        if (type === "margin") marginValue += 4;
+        if (type === "padding") paddingValue += 4;
+        const box = document.getElementById("box-demo");
+        box.style.margin = marginValue + "px";
+        box.style.padding = paddingValue + "px";
+        document.getElementById("box-info").textContent =
+          "margin: " + marginValue + "px, padding: " + paddingValue + "px";
+      }
+      function resetBox() {
+        marginValue = 8;
+        paddingValue = 8;
+        updateBox(""); // 값만 반영
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-08-box-model.html");
+        setupPrevNext("slide-08-box-model.html");
+      });
+    </script>
+  </body>
+</html>
+

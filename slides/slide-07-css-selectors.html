@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>07. CSS 셀렉터</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">07</span>
+            <div>
+              <h1>CSS 셀렉터 – 누구에게 스타일을 줄까?</h1>
+              <p class="app-subtitle">
+                태그, 클래스, 아이디 셀렉터를 사용해 같은 HTML 구조에 서로 다른 스타일을 적용해 봅니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li>태그 셀렉터(예: <code>p {}</code>)</li>
+                <li>클래스 셀렉터(예: <code>.highlight {}</code>)</li>
+                <li>아이디 셀렉터(예: <code>#main-title {}</code>)</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">같은 문장, 다른 스타일</div>
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <p>그냥 일반 문단입니다.</p>
+                  <p class="highlight">클래스로 강조된 문단입니다.</p>
+                  <p id="main-title">아이디로 선택된 특별한 문단입니다.</p>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="html">HTML</button>
+                      <button class="code-tab" type="button" data-code-tab="css">CSS</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">selector 부분만 바꿔 가며 설명해 주세요.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="html">
+                      <pre><code>&lt;p&gt;그냥 일반 문단입니다.&lt;/p&gt;
+&lt;p class="highlight"&gt;클래스로 강조된 문단입니다.&lt;/p&gt;
+&lt;p id="main-title"&gt;아이디로 선택된 특별한 문단입니다.&lt;/p&gt;</code></pre>
+                    </div>
+                    <div class="code-block" data-lang="css">
+                      <pre><code>p {
+  color: #e5e7eb;
+}
+
+.highlight {
+  color: #facc15;
+  font-weight: 600;
+}
+
+#main-title {
+  color: #60a5fa;
+  font-size: 18px;
+}</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  다음으로는 이렇게 선택한 박스에 여백과 테두리를 줘서,
+                  <strong>박스 모델(Box Model)</strong> 을 눈으로 확인해 보겠습니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-07-css-selectors.html");
+        setupPrevNext("slide-07-css-selectors.html");
+      });
+    </script>
+  </body>
+</html>
+

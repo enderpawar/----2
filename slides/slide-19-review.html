@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>19. 오늘 내용 정리</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">19</span>
+            <div>
+              <h1>오늘 내용 정리 &amp; 다음 단계</h1>
+              <p class="app-subtitle">
+                첫 시간 동안 HTML/CSS/JS 를 한 번에 맛보며 만들어 본 것들을 정리하고,
+                앞으로 무엇을 더 해볼 수 있을지 이야기합니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-ghost" data-nav="next">마지막</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="section-title">오늘 만든 것들</div>
+              <ul class="concept-list">
+                <li>HTML 문서 구조와 텍스트/링크/이미지 태그.</li>
+                <li>CSS 로 레이아웃, 박스 모델, Flex, 반응형 레이아웃.</li>
+                <li>JS 로 인사하기, 계산기, 조건문/반복문, DOM 조작, 이벤트 처리.</li>
+                <li>에러 콘솔에서 실제 에러 메시지 읽기.</li>
+                <li>FAB &amp; Toast 컴포넌트, 미니 ToDo 프로젝트.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">다음에 해볼 수 있는 것들</div>
+              <ul class="concept-list">
+                <li><strong>더 많은 컴포넌트</strong>: 모달 창, 탭 메뉴, 드롭다운 등 만들어 보기.</li>
+                <li><strong>데이터 저장</strong>: 로컬스토리지(localStorage)에 ToDo 를 저장해 새로고침해도 남기기.</li>
+                <li><strong>페이지 나누기</strong>: 슬라이드처럼 여러 페이지를 라우팅으로 연결해 보기.</li>
+              </ul>
+              <p class="pill-question">
+                오늘 만든 예제들은 전부 단순한 HTML 파일이라,
+                학생들이 집에서 그대로 열어 보고, 마음껏 망가뜨려도 괜찮습니다.
+                “부셔 보고 고쳐 보는 경험” 이 실력을 빠르게 올려 줍니다.
+              </p>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-19-review.html");
+        setupPrevNext("slide-19-review.html");
+      });
+    </script>
+  </body>
+</html>
+

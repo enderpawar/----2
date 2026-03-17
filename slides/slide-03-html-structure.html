@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>03. HTML 문서 구조</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">03</span>
+            <div>
+              <h1>HTML 문서의 기본 뼈대</h1>
+              <p class="app-subtitle">
+                HTML 파일이 어떤 태그들로 시작하고 끝나는지, 문서의 뼈대를 눈으로 확인해 봅니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li><code>&lt;!DOCTYPE html&gt;</code> 이 하는 역할.</li>
+                <li><code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code> 의 구분.</li>
+                <li>브라우저가 실제로 화면에 그리는 부분은 <code>&lt;body&gt;</code> 라는 점.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">기본 HTML 문서 예시</div>
+
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <h2 style="font-size: 18px; margin-bottom: 4px">브라우저에 보이는 영역</h2>
+                  <p style="font-size: 13px; color: var(--text-muted)">
+                    이 문장은 <code>&lt;body&gt;</code> 안에 있는 내용입니다.
+                    실제 웹 브라우저 화면에는 <code>&lt;body&gt;</code> 부분만 그려집니다.
+                  </p>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="html">HTML</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">오늘 만드는 모든 페이지도 이 구조를 따릅니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="html">
+                      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;title&gt;문서 제목&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;화면에 보이는 제목&lt;/h1&gt;
+    &lt;p&gt;본문 내용이 여기에 들어갑니다.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  이제 이 뼈대 위에, 제목/문단 같은 <strong>텍스트 태그들</strong> 을 올려 보겠습니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-03-html-structure.html");
+        setupPrevNext("slide-03-html-structure.html");
+      });
+    </script>
+  </body>
+</html>
+

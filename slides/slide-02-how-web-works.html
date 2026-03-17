@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>02. 웹이 동작하는 원리</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">02</span>
+            <div>
+              <h1>웹이 동작하는 원리</h1>
+              <p class="app-subtitle">
+                주소창에 URL 을 입력했을 때, 브라우저와 서버 사이에서 어떤 일이 일어나는지 그림으로 이해해 봅니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li>브라우저(클라이언트)와 서버의 역할을 구분해서 이해합니다.</li>
+                <li>URL, 요청(Request), 응답(Response) 의 흐름을 한 눈에 봅니다.</li>
+                <li>HTML 파일이 “응답 내용”으로 내려온다는 감각을 잡습니다.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">요청 → 응답 흐름 그림으로 보기</div>
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+                    <div class="demo-box primary" style="flex: 1 1 120px">
+                      브라우저<br /><span style="font-size: 11px; color: var(--text-muted)">(우리 컴퓨터)</span>
+                    </div>
+                    <div style="flex: 1 1 80px; text-align: center; font-size: 12px; color: var(--text-muted)">
+                      <div>요청(Request)</div>
+                      <div style="font-size: 22px; margin: 4px 0">➡</div>
+                      <div>응답(Response)</div>
+                    </div>
+                    <div class="demo-box" style="flex: 1 1 120px">
+                      서버<br /><span style="font-size: 11px; color: var(--text-muted)">(어딘가의 다른 컴퓨터)</span>
+                    </div>
+                  </div>
+                  <p style="margin-top: 12px; font-size: 13px; color: var(--text-muted)">
+                    주소창에 <code>https://example.com</code> 을 입력하고 Enter 를 누르면,
+                    브라우저가 서버에 “이 주소의 페이지를 주세요” 라고 요청을 보내고,
+                    서버는 HTML 등을 응답으로 보내줍니다.
+                  </p>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="text">설명</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">이 슬라이드는 개념 그림 위주로 설명합니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="text">
+                      <pre><code>브라우저: "이 URL 의 페이지를 보고 싶어요!"
+서버: "여기 HTML 파일이 있어요." (응답)
+브라우저: 받은 HTML 을 해석해서 화면에 그려 줌</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  이제 “응답으로 내려오는 파일” 중 하나인
+                  <strong>HTML 문서가 어떤 구조</strong> 로 되어 있는지 살펴보겠습니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-02-how-web-works.html");
+        setupPrevNext("slide-02-how-web-works.html");
+      });
+    </script>
+  </body>
+</html>
+

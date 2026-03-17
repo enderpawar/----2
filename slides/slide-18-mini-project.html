@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>18. 미니 프로젝트 – ToDo 보드</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+    <script defer src="../assets/js/ui-fab-toast.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">18</span>
+            <div>
+              <h1>미니 프로젝트 – 나만의 ToDo 보드</h1>
+              <p class="app-subtitle">
+                지금까지 배운 HTML / CSS / JS 를 모두 사용해서,
+                아주 작은 <strong>할 일 관리 웹앱</strong> 을 완성해 봅니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">마지막 정리</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li>HTML / CSS / JS 파일이 함께 동작하는 <strong>하나의 완성된 화면</strong> 만들기.</li>
+                <li>배열에 ToDo 를 저장하고, 화면에 렌더링하는 기본 패턴.</li>
+                <li>FAB / Toast 를 실제 앱 흐름에 자연스럽게 녹여 넣는 방법.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">실행해 볼 미니 ToDo 앱</div>
+              <p class="subtext">
+                아래 앱은 강의자가 실시간으로 함께 완성해 볼 수 있도록,
+                최대한 <strong>짧고 읽기 쉬운 코드</strong> 로 구성해 두었습니다.
+                학생들에게는 “내가 만든 첫 웹앱” 이라는 성취감을 주는 것이 목표입니다.
+              </p>
+
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <section id="todo-app" style="max-width: 420px">
+                    <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px">
+                      <div>
+                        <div style="font-size: 12px; color: var(--text-muted)">Mini Project</div>
+                        <h2 style="font-size: 18px; margin-top: 2px">나만의 ToDo 보드</h2>
+                      </div>
+                      <span class="chip">
+                        <span class="chip-dot"></span>
+                        <span><span id="todo-count">0</span>개 남음</span>
+                      </span>
+                    </header>
+
+                    <form id="todo-form" style="display: flex; gap: 8px; margin-bottom: 10px">
+                      <input
+                        id="todo-input"
+                        type="text"
+                        placeholder="예: HTML 구조 복습하기"
+                        autocomplete="off"
+                        style="
+                          flex: 1;
+                          padding: 7px 10px;
+                          border-radius: 999px;
+                          border: 1px solid #1f2937;
+                          background: #020617;
+                          color: var(--text-primary);
+                          font-size: 13px;
+                        "
+                      />
+                      <button class="btn btn-primary" type="submit">추가</button>
+                    </form>
+
+                    <ul id="todo-list" style="list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 4px"></ul>
+                  </section>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="js">JS</button>
+                      <button class="code-tab" type="button" data-code-tab="html">HTML</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">JS 코드를 함께 작성하면서, 배열과 DOM 렌더링을 연결해 봅니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="js">
+                      <pre><code>// slide-18-mini-project.html 하단에 삽입된 스크립트
+
+const todos = [];
+
+function renderTodos() {
+  const list = document.getElementById("todo-list");
+  const count = document.getElementById("todo-count");
+  list.innerHTML = "";
+
+  todos.forEach((item, index) =&gt; {
+    const li = document.createElement("li");
+    li.style.display = "flex";
+    li.style.alignItems = "center";
+    li.style.gap = "8px";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = item.done;
+    checkbox.addEventListener("change", () =&gt; {
+      item.done = !item.done;
+      renderTodos();
+    });
+
+    const span = document.createElement("span");
+    span.textContent = item.text;
+    span.style.fontSize = "13px";
+    span.style.color = item.done ? "var(--text-muted)" : "var(--text-primary)";
+    span.style.textDecoration = item.done ? "line-through" : "none";
+
+    li.appendChild(checkbox);
+    li.appendChild(span);
+    list.appendChild(li);
+  });
+
+  const remain = todos.filter((t) =&gt; !t.done).length;
+  count.textContent = remain;
+}</code></pre>
+                    </div>
+                    <div class="code-block" data-lang="html">
+                      <pre><code>&lt;section id="todo-app"&gt;
+  &lt;!-- 위 데모 영역의 HTML 구조와 동일 --&gt;
+&lt;/section&gt;</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  마지막 슬라이드에서는, 오늘 어떤 개념을 실제로 손으로 만져 봤는지
+                  한 번 정리해 보고, 다음에 이어서 무엇을 더 해볼 수 있을지 이야기합니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <button class="fab" type="button" onclick="document.getElementById('todo-input').focus(); showToast('추가할 할 일을 입력해 보세요!')">
+      +
+    </button>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-18-mini-project.html");
+        setupPrevNext("slide-18-mini-project.html");
+
+        const form = document.getElementById("todo-form");
+        const input = document.getElementById("todo-input");
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const value = input.value.trim();
+          if (!value) return;
+          todos.push({ text: value, done: false });
+          input.value = "";
+          renderTodos();
+          if (typeof showToast === "function") {
+            showToast("할 일이 추가되었습니다.");
+          }
+        });
+
+        renderTodos();
+      });
+    </script>
+  </body>
+</html>
+

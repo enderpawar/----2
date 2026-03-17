@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>01. 인트로 & 오늘 할 것</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">01</span>
+            <div>
+              <h1>인트로 &amp; 오늘 만들 것</h1>
+              <p class="app-subtitle">
+                오늘은 HTML / CSS / JS 를 한 번에 맛보면서, 작은 <strong>미니 웹앱</strong> 까지 완성해 보는 것이 목표입니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">처음</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>오늘 진행 순서</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li>오늘 강의의 <strong>전체 흐름</strong>을 한 번에 조망합니다.</li>
+                <li>우리가 만들 <strong>최종 미니 프로젝트 화면</strong>을 미리 구경합니다.</li>
+                <li>HTML / CSS / JS 가 각각 어떤 역할을 하는지 대략적인 감을 잡습니다.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">오늘 완성할 미니 앱 미리 보기</div>
+              <p class="subtext">
+                이건 최종 슬라이드에서 완성할 <strong>ToDo / 메모 앱</strong> 의 축소 버전입니다.
+                HTML 로 구조를 만들고, CSS 로 예쁘게 디자인하고, JS 로 동작을 넣습니다.
+              </p>
+
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
+                    <div style="display: flex; flex-direction: column; gap: 2px">
+                      <span style="font-size: 13px; color: var(--text-muted)">Mini Project</span>
+                      <span style="font-size: 16px; font-weight: 600">나만의 작은 ToDo 보드</span>
+                    </div>
+                    <span class="chip">
+                      <span class="chip-dot"></span>
+                      <span>HTML + CSS + JS</span>
+                    </span>
+                  </div>
+
+                  <div style="margin-top: 10px; display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap">
+                    <div style="flex: 1 1 180px">
+                      <label style="font-size: 12px; color: var(--text-muted)">새 할 일 추가하기</label>
+                      <div style="display: flex; gap: 6px; margin-top: 4px">
+                        <input
+                          type="text"
+                          placeholder="예: HTML 파일 하나 만들어 보기"
+                          style="
+                            flex: 1;
+                            padding: 7px 10px;
+                            border-radius: 999px;
+                            border: 1px solid #1f2937;
+                            background: #020617;
+                            color: var(--text-primary);
+                            font-size: 13px;
+                          "
+                        />
+                        <button class="btn btn-primary" type="button">추가</button>
+                      </div>
+                    </div>
+
+                    <div style="flex: 1 1 160px">
+                      <label style="font-size: 12px; color: var(--text-muted)">오늘의 할 일 예시</label>
+                      <div style="margin-top: 4px; display: flex; flex-direction: column; gap: 4px">
+                        <div class="demo-box primary">HTML 문서 구조 이해</div>
+                        <div class="demo-box">버튼 클릭 시 텍스트 바꾸기</div>
+                        <div class="demo-box emphasis">에러 콘솔 열어보기 🔥</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="html">HTML</button>
+                      <button class="code-tab" type="button" data-code-tab="css">CSS</button>
+                      <button class="code-tab" type="button" data-code-tab="js">JS</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">코드는 마지막 미니 프로젝트에서 직접 완성합니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="html">
+                      <pre><code>&lt;section class="todo-app"&gt;
+  &lt;h2&gt;나만의 작은 ToDo 보드&lt;/h2&gt;
+  &lt;form&gt;
+    &lt;input type="text" placeholder="할 일을 입력하세요" /&gt;
+    &lt;button&gt;추가&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;ul class="todo-list"&gt;
+    &lt;li&gt;HTML 구조 잡기&lt;/li&gt;
+    &lt;li&gt;CSS로 카드 디자인&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;</code></pre>
+                    </div>
+                    <div class="code-block" data-lang="css">
+                      <pre><code>.todo-app {
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 16px;
+  border-radius: 16px;
+  background: #020617;
+}</code></pre>
+                    </div>
+                    <div class="code-block" data-lang="js">
+                      <pre><code>// 마지막 슬라이드에서 직접 작성해 볼 코드입니다.
+// input에 Enter 를 치거나 버튼을 누르면
+// 새 &lt;li&gt; 요소를 만들어 목록에 추가할 예정입니다.</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  다음 슬라이드에서는 “웹이 실제로 어떻게 동작하는지”,
+                  브라우저와 서버 사이에 어떤 일이 일어나는지부터 가볍게 살펴보겠습니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-01-intro.html");
+        setupPrevNext("slide-01-intro.html");
+      });
+    </script>
+  </body>
+</html>
+

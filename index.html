@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>웹 프로그래밍 입문 – Week 1 데모</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/layout.css" />
+    <link rel="stylesheet" href="./assets/css/components.css" />
+    <script defer src="./assets/js/common.js"></script>
+  </head>
+  <body>
+    <div class="page-root">
+      <header class="landing-header">
+        <div class="landing-top-row">
+          <div class="landing-logo">grr studio · Web Pro</div>
+          <button id="theme-toggle" class="theme-toggle" type="button">
+            <span class="theme-toggle-dot"></span>
+            <span id="theme-toggle-label">다크 모드</span>
+          </button>
+        </div>
+
+        <section class="landing-hero">
+          <div class="landing-hero-copy">
+            <p class="landing-eyebrow">Week 1 · HTML / CSS / JS</p>
+            <h1 class="landing-headline">
+              아직도
+              <span class="landing-highlight">슬라이드만</span>
+              보고<br />
+              수업하고 있다고?
+            </h1>
+            <p class="landing-subcopy">
+              현직 개발자가 수업용으로 직접 만든
+              <strong>실행 가능한 데모 모음</strong>. <br />
+              슬라이드 번호를 클릭해서, 개념을
+              <strong>바로 브라우저에서 경험</strong>해 보세요.
+            </p>
+            <div class="landing-cta-row">
+              <a href="#slides" class="btn btn-primary">
+                모든 실습 살펴보기
+              </a>
+              <span class="landing-cta-note">F12 콘솔을 켜 두고 같이 따라가면 효과 2배!</span>
+            </div>
+          </div>
+          <div class="landing-hero-preview">
+            <div class="landing-preview-card">
+              <div class="badge">LIVE DEMO</div>
+              <p>슬라이드에서 바로 연결되는<br />19개의 HTML/CSS/JS 예제</p>
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <main class="page-inner">
+        <div class="app-shell" style="width: 100%">
+          <section class="card" id="slides">
+            <div class="tip-box">
+              <div class="tip-box-title">
+                <span class="icon">⌨</span>
+                <span>강의용 팁</span>
+              </div>
+              <ul class="tip-box-list">
+                <li>브라우저에서 <strong>F12</strong> 를 눌러 개발자 도구를 열고, <strong>Console</strong> 탭을 항상 켜둡니다.</li>
+                <li>VS Code Live Server 또는 단순 파일 더블클릭으로 이 페이지를 띄운 뒤, 각 슬라이드 카드를 눌러 이동합니다.</li>
+                <li>에러 페이지와 FAB/Toast 슬라이드에서는 코드 일부를 <strong>실시간으로 수정</strong>해 보이며 학생들의 호기심을 끌어봅니다.</li>
+              </ul>
+            </div>
+
+            <div class="slide-card-grid" id="slide-card-grid"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // index 전용: 카드 리스트 렌더링 + 테마 토글
+      document.addEventListener("DOMContentLoaded", () => {
+        // 테마 토글
+        const stored = window.localStorage.getItem("week1-theme");
+        if (stored === "light") {
+          document.body.setAttribute("data-theme", "light");
+        }
+        const toggleBtn = document.getElementById("theme-toggle");
+        const label = document.getElementById("theme-toggle-label");
+        const applyLabel = () => {
+          const isLight = document.body.getAttribute("data-theme") === "light";
+          label.textContent = isLight ? "라이트 모드" : "다크 모드";
+        };
+        applyLabel();
+        toggleBtn.addEventListener("click", () => {
+          const isLight = document.body.getAttribute("data-theme") === "light";
+          if (isLight) {
+            document.body.removeAttribute("data-theme");
+            window.localStorage.setItem("week1-theme", "dark");
+          } else {
+            document.body.setAttribute("data-theme", "light");
+            window.localStorage.setItem("week1-theme", "light");
+          }
+          applyLabel();
+        });
+
+        const grid = document.getElementById("slide-card-grid");
+        if (!grid || !window.SLIDES && typeof SLIDES === "undefined") return;
+
+        const slides = window.SLIDES || SLIDES;
+
+        const summaries = {
+          "01": "오늘 강의의 전체 흐름과 우리가 만들 최종 결과물을 소개합니다.",
+          "02": "브라우저와 서버가 어떻게 통신하는지 큰 그림을 잡습니다.",
+          "03": "HTML 문서의 뼈대 구조를 눈으로 확인합니다.",
+          "04": "제목, 문단, 강조 텍스트를 어떻게 나누는지 연습합니다.",
+          "05": "다른 페이지로 이동하고 이미지를 불러오는 방법을 봅니다.",
+          "06": "블록/인라인 박스를 배치하면서 레이아웃 감각을 익힙니다.",
+          "07": "태그/클래스/아이디 셀렉터를 직접 바꿔 보며 차이를 느껴봅니다.",
+          "08": "margin, padding, border 가 어떻게 보이는지 실시간으로 조정합니다.",
+          "09": "Flex 박스를 이용해 카드들을 가운데 정렬해 봅니다.",
+          "10": "창 크기를 줄였다 키우며 반응형 레이아웃을 체험합니다.",
+          "11": "버튼 클릭으로 ‘동작’을 넣어 보며 JS의 역할을 이해합니다.",
+          "12": "간단 계산기를 만들며 변수와 연산을 연습합니다.",
+          "13": "조건문과 반복문으로 화면에 다른 내용을 찍어 봅니다.",
+          "14": "DOM을 선택해서 텍스트를 바꾸고, 선택 실패 상황도 봅니다.",
+          "15": "입력 이벤트를 받아 실시간 미리보기를 만들어 봅니다.",
+          "16": "의도적으로 에러를 터뜨린 뒤, 콘솔에서 원인을 추적해 봅니다.",
+          "17": "FAB 버튼과 Toast 알림으로 실무 느낌의 UI 컴포넌트를 만들어요.",
+          "18": "지금까지 배운 내용으로 아주 작은 ToDo 앱을 완성합니다.",
+          "19": "오늘 배운 내용을 정리하고, 다음에 무엇을 할지 이야기합니다."
+        };
+
+        slides.forEach((slide) => {
+          const a = document.createElement("a");
+          a.href = `./slides/${slide.file}`;
+          a.className = "slide-card";
+
+          a.innerHTML = `
+            <div class="slide-card-header">
+              <div>
+                <div class="badge">#${slide.num}</div>
+                <div class="slide-card-title">${slide.title}</div>
+              </div>
+              <div class="chip">
+                <span class="chip-dot"></span>
+                <span>실행 예제 보기</span>
+              </div>
+            </div>
+            <div class="slide-card-summary">
+              ${summaries[slide.num] || ""}
+            </div>
+          `;
+
+          grid.appendChild(a);
+        });
+      });
+    </script>
+  </body>
+</html>
+

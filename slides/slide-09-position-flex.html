@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>09. Flex 레이아웃</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">09</span>
+            <div>
+              <h1>Flex 레이아웃 – 가로 정렬의 친구</h1>
+              <p class="app-subtitle">
+                여러 박스를 가로로 나란히 두고, 가운데 정렬 / 양쪽 정렬 등을 버튼으로 바꿔 보면서 Flex 를 이해합니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li><code>display: flex</code> 로 가로 정렬하는 법.</li>
+                <li><code>justify-content</code>, <code>align-items</code> 의 기본 옵션.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">버튼으로 정렬 바꿔 보기</div>
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12px">
+                    <button class="btn" type="button" onclick="setJustify('flex-start')">왼쪽 정렬</button>
+                    <button class="btn" type="button" onclick="setJustify('center')">가운데 정렬</button>
+                    <button class="btn" type="button" onclick="setJustify('space-between')">양쪽 정렬</button>
+                  </div>
+                  <div
+                    id="flex-demo"
+                    style="
+                      display: flex;
+                      justify-content: center;
+                      align-items: center;
+                      gap: 10px;
+                      padding: 10px;
+                      border-radius: 12px;
+                      border: 1px dashed #4b5563;
+                      min-height: 80px;
+                    "
+                  >
+                    <div class="demo-box primary">A</div>
+                    <div class="demo-box">B</div>
+                    <div class="demo-box emphasis">C</div>
+                  </div>
+                  <p id="flex-info" style="margin-top: 6px; font-size: 12px; color: var(--text-muted)">
+                    justify-content: center
+                  </p>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="css">CSS</button>
+                      <button class="code-tab" type="button" data-code-tab="js">JS</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">정렬 옵션을 바꾸며 효과를 보여 주세요.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="css">
+                      <pre><code>#flex-demo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}</code></pre>
+                    </div>
+                    <div class="code-block" data-lang="js">
+                      <pre><code>function setJustify(value) {
+  const box = document.getElementById("flex-demo");
+  box.style.justifyContent = value;
+}</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  다음 슬라이드에서는 화면 크기에 따라 열 개수가 달라지는
+                  <strong>반응형 레이아웃</strong> 을 경험해 보겠습니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      function setJustify(value) {
+        const box = document.getElementById("flex-demo");
+        box.style.justifyContent = value;
+        document.getElementById("flex-info").textContent = "justify-content: " + value;
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-09-position-flex.html");
+        setupPrevNext("slide-09-position-flex.html");
+      });
+    </script>
+  </body>
+</html>
+

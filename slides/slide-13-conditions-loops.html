@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>13. 조건문 & 반복문</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">13</span>
+            <div>
+              <h1>조건문 &amp; 반복문 – 합격/불합격 &amp; 리스트 출력</h1>
+              <p class="app-subtitle">
+                점수를 입력해 합격/불합격을 나누고, 배열을 반복문으로 돌며 리스트를 만드는 연습을 합니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li><code>if ... else</code> 로 조건에 따라 다른 문장 보여주기.</li>
+                <li><code>for</code> 문으로 배열의 요소를 하나씩 화면에 찍어 보기.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">1) 점수에 따라 합격/불합격</div>
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap">
+                    <input
+                      id="score-input"
+                      type="number"
+                      placeholder="점수 (0~100)"
+                      style="
+                        width: 110px;
+                        padding: 6px 8px;
+                        border-radius: 999px;
+                        border: 1px solid #1f2937;
+                        background: #020617;
+                        color: var(--text-primary);
+                        font-size: 13px;
+                      "
+                    />
+                    <button class="btn btn-primary" type="button" onclick="checkScore()">판정하기</button>
+                    <span id="score-result" style="font-size: 14px"></span>
+                  </div>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="js">if 예제</button>
+                      <button class="code-tab" type="button" data-code-tab="for">for 예제</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">조건문과 반복문을 한 슬라이드에서 함께 봅니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="js">
+                      <pre><code>function checkScore() {
+  const value = Number(document.getElementById("score-input").value);
+  const result = document.getElementById("score-result");
+
+  if (value >= 60) {
+    result.textContent = "합격입니다 ✅";
+  } else {
+    result.textContent = "아쉽지만 불합격입니다 ❌";
+  }
+}</code></pre>
+                    </div>
+                    <div class="code-block" data-lang="for">
+                      <pre><code>const fruits = ["사과", "바나나", "포도"];
+const list = document.getElementById("loop-list");
+list.innerHTML = "";
+
+for (let i = 0; i &lt; fruits.length; i++) {
+  const li = document.createElement("li");
+  li.textContent = fruits[i];
+  list.appendChild(li);
+}</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">2) 배열을 돌며 리스트 만들기</div>
+              <div class="demo-area" style="margin-top: 8px">
+                <div class="demo-surface">
+                  <ul id="loop-list" style="list-style: disc; padding-left: 18px; font-size: 13px"></ul>
+                </div>
+                <p class="question-footer">
+                  다음 슬라이드에서는 이렇게 선택한 요소의 속성을 바꾸는,
+                  <strong>DOM 조작 기초</strong> 를 살펴보겠습니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      function checkScore() {
+        const value = Number(document.getElementById("score-input").value);
+        const result = document.getElementById("score-result");
+        if (isNaN(value)) {
+          result.textContent = "숫자를 입력해 주세요.";
+          return;
+        }
+        if (value >= 60) {
+          result.textContent = "합격입니다 ✅";
+        } else {
+          result.textContent = "아쉽지만 불합격입니다 ❌";
+        }
+      }
+      function renderFruits() {
+        const fruits = ["사과", "바나나", "포도"];
+        const list = document.getElementById("loop-list");
+        list.innerHTML = "";
+        for (let i = 0; i < fruits.length; i++) {
+          const li = document.createElement("li");
+          li.textContent = fruits[i];
+          list.appendChild(li);
+        }
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-13-conditions-loops.html");
+        setupPrevNext("slide-13-conditions-loops.html");
+        renderFruits();
+      });
+    </script>
+  </body>
+</html>
+

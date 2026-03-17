@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>10. 반응형 레이아웃</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <style>
+      .responsive-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      @media (max-width: 640px) {
+        .responsive-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">10</span>
+            <div>
+              <h1>반응형 레이아웃 – 화면 크기에 따라 변하기</h1>
+              <p class="app-subtitle">
+                창 크기를 줄였다 늘려 보면서, 3열 카드가 1열로 변하는 반응형 레이아웃을 경험합니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li><code>@media</code> 쿼리의 기본 형태.</li>
+                <li>넓을 때는 3열, 좁을 때는 1열 레이아웃.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">창 크기를 줄이면 3열 → 1열</div>
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px">
+                    브라우저 폭을 점점 줄여 보면서, 아래 카드들이 언제 3열에서 1열로 바뀌는지 관찰해 보세요.
+                  </p>
+                  <div class="responsive-grid">
+                    <div class="demo-box primary">카드 1</div>
+                    <div class="demo-box">카드 2</div>
+                    <div class="demo-box emphasis">카드 3</div>
+                  </div>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="css">CSS</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">@media 조건을 바꿔 보며 설명할 수 있습니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="css">
+                      <pre><code>.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  이제 화면에 어느 정도 모양이 갖춰졌으니,
+                  <strong>자바스크립트</strong> 로 “동작” 을 넣어 보겠습니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-10-responsive.html");
+        setupPrevNext("slide-10-responsive.html");
+      });
+    </script>
+  </body>
+</html>
+

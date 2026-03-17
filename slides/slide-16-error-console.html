@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>16. 에러 & 콘솔 체험</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+    <script defer src="../assets/js/error-demo.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">16</span>
+            <div>
+              <h1>에러 &amp; 콘솔 체험</h1>
+              <p class="app-subtitle">
+                이번에는 일부러 <strong>에러를 터뜨려 보고</strong>, F12 콘솔에서
+                에러 메시지를 읽으면서 어디에서 문제가 났는지 추적해 봅니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li>브라우저 개발자 도구(F12)의 <strong>Console 탭</strong> 을 여는 방법.</li>
+                <li>자바스크립트 에러 메시지에서 <strong>파일 이름과 줄 번호</strong> 를 읽는 방법.</li>
+                <li>문제가 된 코드를 고치고 다시 실행해 보는 기본 디버깅 흐름.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">1. F12 콘솔 열기</div>
+              <ol class="concept-list">
+                <li>브라우저에서 이 페이지를 연 상태에서 <strong>F12 키</strong> 를 누릅니다.</li>
+                <li>위쪽 탭들 중에서 <strong>Console</strong> 을 클릭합니다.</li>
+                <li>오른쪽 영역 아래쪽에 검정(또는 어두운색) 콘솔 창이 보이면 준비 완료입니다.</li>
+              </ol>
+
+              <div class="pill-question">
+                잠시 멈추고, 학생들에게 “지금 모두 콘솔 창이 보이나요?” 라고 확인 질문을 던진 뒤,
+                에러를 함께 터뜨려 봅니다.
+              </div>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">2. 실제로 에러를 발생시켜 보기</div>
+              <p class="subtext">
+                아래 버튼을 눌러 의도적으로 에러를 발생시키고, 콘솔에서 빨간색 에러 메시지를 함께 확인해 봅니다.
+              </p>
+
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <p style="font-size: 13px; color: var(--text-muted)">
+                    <strong>순서</strong><br />
+                    1) F12 → Console 탭 열기<br />
+                    2) <strong>[에러 발생!]</strong> 버튼 클릭<br />
+                    3) 콘솔의 빨간 에러 메시지에서
+                    <code>ReferenceError</code> 와 줄 번호를 함께 읽어봅니다.
+                  </p>
+
+                  <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap">
+                    <button class="btn btn-primary" type="button" data-error-button>
+                      에러 발생!
+                    </button>
+                    <button class="btn" type="button" data-ok-button>
+                      정상 코드 실행
+                    </button>
+                  </div>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="js-error">에러 코드</button>
+                      <button class="code-tab" type="button" data-code-tab="js-ok">수정된 코드</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">Console 에 나오는 메시지와 코드 줄 번호를 같이 봅니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="js-error">
+                      <pre><code>// error-demo.js (에러 버전 일부)
+
+function triggerError() {
+  // 존재하지 않는 함수 이름을 부르면 ReferenceError 가 납니다.
+  nonExistentFunctionNotDefined();
+}</code></pre>
+                    </div>
+                    <div class="code-block" data-lang="js-ok">
+                      <pre><code>// error-demo.js (수정 버전 예시)
+
+function sayHello() {
+  console.log("Hello, world!");
+}
+
+function triggerSuccess() {
+  sayHello(); // 존재하는 함수만 호출하면 에러가 사라집니다.
+}</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  다음 슬라이드에서는, 에러가 나지 않는 예쁜 UI 컴포넌트를 하나 만들어 봅니다.
+                  바로 화면 오른쪽 아래에 떠 있는 <strong>FAB 버튼</strong> 과, 짧게 나타나는 <strong>Toast 알림</strong> 입니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-16-error-console.html");
+        setupPrevNext("slide-16-error-console.html");
+      });
+    </script>
+  </body>
+</html>
+

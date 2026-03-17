@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>12. 변수 & 연산</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">12</span>
+            <div>
+              <h1>변수 &amp; 연산 – 간단 계산기</h1>
+              <p class="app-subtitle">
+                두 숫자를 입력받아 더해 보는 간단 계산기를 만들면서,
+                <code>let</code>, <code>const</code> 와 숫자 연산을 연습합니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li><code>let</code>, <code>const</code> 로 변수 선언하기.</li>
+                <li>문자열이 아닌 숫자 덧셈을 위해 <code>Number()</code> 로 형 변환하기.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">두 수를 더하는 미니 계산기</div>
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
+                    <input
+                      id="num-a"
+                      type="number"
+                      placeholder="숫자 A"
+                      style="
+                        width: 90px;
+                        padding: 6px 8px;
+                        border-radius: 999px;
+                        border: 1px solid #1f2937;
+                        background: #020617;
+                        color: var(--text-primary);
+                        font-size: 13px;
+                      "
+                    />
+                    <span style="font-size: 16px">+</span>
+                    <input
+                      id="num-b"
+                      type="number"
+                      placeholder="숫자 B"
+                      style="
+                        width: 90px;
+                        padding: 6px 8px;
+                        border-radius: 999px;
+                        border: 1px solid #1f2937;
+                        background: #020617;
+                        color: var(--text-primary);
+                        font-size: 13px;
+                      "
+                    />
+                    <button class="btn btn-primary" type="button" onclick="calcSum()">=</button>
+                    <span id="sum-result" style="min-width: 60px; font-size: 16px">0</span>
+                  </div>
+                  <p style="margin-top: 6px; font-size: 12px; color: var(--text-muted)">
+                    콘솔에도 계산 과정을 <code>console.log</code> 로 남겨 둡니다.
+                    F12 → Console 에서 메시지를 확인해 보세요.
+                  </p>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="js">JS</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">숫자 덧셈에서 문자열 이어붙이기와의 차이를 설명합니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="js">
+                      <pre><code>function calcSum() {
+  const aInput = document.getElementById("num-a");
+  const bInput = document.getElementById("num-b");
+
+  const a = Number(aInput.value);
+  const b = Number(bInput.value);
+
+  const sum = a + b;
+  console.log("a + b =", sum);
+
+  document.getElementById("sum-result").textContent = sum;
+}</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  이제 계산 결과에 따라 다른 문장을 보여주는
+                  <strong>조건문(if)</strong> 과 <strong>반복문(for)</strong> 을 이어서 연습해 보겠습니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      function calcSum() {
+        const aInput = document.getElementById("num-a");
+        const bInput = document.getElementById("num-b");
+        const a = Number(aInput.value);
+        const b = Number(bInput.value);
+        const sum = a + b;
+        console.log("a + b =", sum);
+        document.getElementById("sum-result").textContent = isNaN(sum) ? "NaN" : sum;
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-12-variables-operators.html");
+        setupPrevNext("slide-12-variables-operators.html");
+      });
+    </script>
+  </body>
+</html>
+

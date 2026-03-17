@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>06. 레이아웃 기초</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">06</span>
+            <div>
+              <h1>레이아웃 기초 – 블록 &amp; 인라인</h1>
+              <p class="app-subtitle">
+                여러 박스를 가로/세로로 배치해 보면서, <strong>블록 요소 / 인라인 요소</strong> 의 차이를 눈으로 확인합니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li>블록 요소는 한 줄 전체를 차지하고, 인라인 요소는 내용만큼만 차지한다는 점.</li>
+                <li><code>display: inline/block/inline-block</code> 의 감각.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">블록 vs 인라인 비교</div>
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <div style="margin-bottom: 8px; font-size: 13px; color: var(--text-muted)">
+                    아래 파란 박스들은 블록 요소(<code>div</code>), 노란 박스들은 인라인 요소(<code>span</code>) 라고 가정해 봅시다.
+                  </div>
+                  <div>
+                    <div class="demo-box primary" style="width: 100%">블록 박스 A (div)</div>
+                    <div class="demo-box primary" style="width: 100%">블록 박스 B (div)</div>
+                  </div>
+                  <div style="margin-top: 8px">
+                    <span class="demo-box" style="display: inline-block; background: #fbbf24; border-color: #facc15"
+                      >인라인 느낌 1 (span)</span
+                    >
+                    <span class="demo-box" style="display: inline-block; background: #fbbf24; border-color: #facc15"
+                      >인라인 느낌 2 (span)</span
+                    >
+                  </div>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="html">HTML</button>
+                      <button class="code-tab" type="button" data-code-tab="css">CSS</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">display 속성을 바꾸며 실험해 볼 수 있습니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="html">
+                      <pre><code>&lt;div class="box block"&gt;블록 박스 A&lt;/div&gt;
+&lt;div class="box block"&gt;블록 박스 B&lt;/div&gt;
+
+&lt;span class="box inline"&gt;인라인 느낌 1&lt;/span&gt;
+&lt;span class="box inline"&gt;인라인 느낌 2&lt;/span&gt;</code></pre>
+                    </div>
+                    <div class="code-block" data-lang="css">
+                      <pre><code>.box.block {
+  display: block;
+}
+
+.box.inline {
+  display: inline-block;
+}</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  이제 각 박스에 색과 여백을 주어, <strong>CSS 셀렉터</strong> 로 스타일을 나눠 적용해 보겠습니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-06-layout-basic.html");
+        setupPrevNext("slide-06-layout-basic.html");
+      });
+    </script>
+  </body>
+</html>
+

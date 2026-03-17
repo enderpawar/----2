@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>05. 링크 & 이미지</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">05</span>
+            <div>
+              <h1>링크 &amp; 이미지 태그</h1>
+              <p class="app-subtitle">
+                다른 페이지로 이동하는 링크와, 이미지를 보여주는 태그를 실습해 보면서,
+                <strong>경로(path)</strong> 와 <strong>alt 속성</strong> 을 이해합니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li><code>&lt;a&gt;</code> 태그로 다른 페이지로 이동하는 방법.</li>
+                <li><code>&lt;img&gt;</code> 태그와 <code>src</code>, <code>alt</code> 속성.</li>
+                <li>상대 경로, 절대 경로의 느낌.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">링크와 이미지 예시</div>
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px">
+                    아래 “미니 프로젝트 미리 보기” 텍스트를 클릭하면
+                    우리가 만들 메인 페이지(<code>index.html</code>) 로 이동한다고 가정해 봅시다.
+                  </p>
+                  <p style="margin-bottom: 10px">
+                    <a href="../index.html" style="color: #60a5fa; text-decoration: underline">미니 프로젝트 미리 보기로 이동</a>
+                  </p>
+                  <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+                    <div
+                      style="
+                        width: 96px;
+                        height: 64px;
+                        border-radius: 12px;
+                        background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.4), #020617);
+                        border: 1px solid #1f2937;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 11px;
+                        color: var(--text-muted);
+                      "
+                    >
+                      (이미지 자리)
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-muted)">
+                      실제로는 위 자리에 프로젝트 스크린샷 이미지를 넣을 수 있습니다.
+                      이미지를 불러올 수 없을 때는 <code>alt</code> 텍스트가 대신 보입니다.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="html">HTML</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">링크와 이미지 태그의 기본 형태입니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="html">
+                      <pre><code>&lt;a href="index.html"&gt;미니 프로젝트 미리 보기&lt;/a&gt;
+
+&lt;img
+  src="images/todo-preview.png"
+  alt="완성된 ToDo 미니 프로젝트 화면 미리 보기"
+/&gt;</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  이제 텍스트와 이미지가 준비되었으니,
+                  화면을 어떻게 배치할지 <strong>레이아웃 기초</strong> 를 살펴보겠습니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-05-links-images.html");
+        setupPrevNext("slide-05-links-images.html");
+      });
+    </script>
+  </body>
+</html>
+

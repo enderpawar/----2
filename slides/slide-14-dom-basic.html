@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>14. DOM 조작 기초</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">14</span>
+            <div>
+              <h1>DOM 조작 기초 – 내용 바꾸기</h1>
+              <p class="app-subtitle">
+                <code>document.querySelector</code> 로 요소를 찾아서,
+                <code>innerText</code>, <code>innerHTML</code> 을 이용해 내용을 바꿔 봅니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li><code>document.querySelector()</code> 로 요소 선택하기.</li>
+                <li><code>innerText</code>, <code>innerHTML</code> 차이.</li>
+                <li>선택에 실패했을 때 <code>null</code> 이 나오는 상황(다음 에러 슬라이드와 연결).</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">버튼으로 문장 교체하기</div>
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <p id="dom-target" style="font-size: 14px; margin-bottom: 8px">
+                    안녕하세요, 아직은 기본 문장입니다.
+                  </p>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                    <button class="btn btn-primary" type="button" onclick="changeText()">innerText 사용</button>
+                    <button class="btn" type="button" onclick="changeHtml()">innerHTML 사용</button>
+                    <button class="btn" type="button" onclick="selectWrong()">실패하는 선택</button>
+                  </div>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="js">JS</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">콘솔에서 null 이 나오는 경우를 함께 보여 주세요.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="js">
+                      <pre><code>function changeText() {
+  const p = document.querySelector("#dom-target");
+  p.innerText = "innerText 로 바꾼 문장입니다.";
+}
+
+function changeHtml() {
+  const p = document.querySelector("#dom-target");
+  p.innerHTML = "&lt;strong&gt;innerHTML&lt;/strong&gt; 로 &lt;em&gt;태그까지&lt;/em&gt; 넣었습니다.";
+}
+
+function selectWrong() {
+  const el = document.querySelector("#no-such-id");
+  console.log(el); // null 이 나옵니다.
+}</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  다음 슬라이드에서는 요소를 선택한 뒤, <strong>이벤트</strong> 를 연결해서
+                  사용자의 동작에 반응하는 코드를 작성해 봅니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      function changeText() {
+        const p = document.querySelector("#dom-target");
+        if (p) {
+          p.innerText = "innerText 로 바꾼 문장입니다.";
+        }
+      }
+      function changeHtml() {
+        const p = document.querySelector("#dom-target");
+        if (p) {
+          p.innerHTML = "<strong>innerHTML</strong> 로 <em>태그까지</em> 넣었습니다.";
+        }
+      }
+      function selectWrong() {
+        const el = document.querySelector("#no-such-id");
+        console.log("잘못 선택한 결과:", el); // null
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-14-dom-basic.html");
+        setupPrevNext("slide-14-dom-basic.html");
+      });
+    </script>
+  </body>
+</html>
+

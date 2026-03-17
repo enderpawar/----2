@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>15. 이벤트 처리</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">15</span>
+            <div>
+              <h1>이벤트 처리 – 실시간 미리보기</h1>
+              <p class="app-subtitle">
+                <code>addEventListener</code> 로 input 이벤트를 감지해,
+                입력창에 타이핑한 내용을 바로 아래 미리보기 영역에 보여 줍니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li><code>addEventListener("click", ...)</code>, <code>("input", ...)</code> 의 기본 형태.</li>
+                <li>이벤트 객체 <code>event</code> 에서 <code>event.target.value</code> 꺼내기.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">입력창 ↔ 미리보기</div>
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <label for="live-input" style="font-size: 12px; color: var(--text-muted)">닉네임을 입력해 보세요</label>
+                  <input
+                    id="live-input"
+                    type="text"
+                    placeholder="예: 프론트엔드 꿈나무"
+                    style="
+                      width: 100%;
+                      margin-top: 4px;
+                      padding: 7px 10px;
+                      border-radius: 999px;
+                      border: 1px solid #1f2937;
+                      background: #020617;
+                      color: var(--text-primary);
+                      font-size: 13px;
+                    "
+                  />
+                  <div
+                    id="live-preview"
+                    style="
+                      margin-top: 10px;
+                      padding: 10px 12px;
+                      border-radius: 10px;
+                      background: #020617;
+                      border: 1px solid #1f2937;
+                      font-size: 13px;
+                      color: var(--text-muted);
+                    "
+                  >
+                    여기에 미리보기가 표시됩니다.
+                  </div>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="js">JS</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">input 이벤트가 발생할 때마다 미리보기를 갱신합니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="js">
+                      <pre><code>const input = document.getElementById("live-input");
+const preview = document.getElementById("live-preview");
+
+input.addEventListener("input", (event) => {
+  const value = event.target.value;
+  if (value === "") {
+    preview.textContent = "여기에 미리보기가 표시됩니다.";
+  } else {
+    preview.textContent = `안녕하세요, ${value} 님!`;
+  }
+});</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  다음 슬라이드에서는, 일부러 잘못된 코드를 실행해 보며
+                  <strong>에러 콘솔</strong> 에 어떤 메시지가 찍히는지 살펴봅니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-15-events.html");
+        setupPrevNext("slide-15-events.html");
+
+        const input = document.getElementById("live-input");
+        const preview = document.getElementById("live-preview");
+        input.addEventListener("input", (event) => {
+          const value = event.target.value;
+          if (!value) {
+            preview.textContent = "여기에 미리보기가 표시됩니다.";
+          } else {
+            preview.textContent = "안녕하세요, " + value + " 님!";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
+

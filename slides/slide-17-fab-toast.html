@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>17. FAB & Toast 컴포넌트</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script defer src="../assets/js/common.js"></script>
+    <script defer src="../assets/js/ui-fab-toast.js"></script>
+  </head>
+  <body>
+    <a href="../index.html" class="home-link-fixed">← 목록으로</a>
+    <div class="page-root">
+      <header class="app-header">
+        <div class="app-title-row">
+          <div class="app-title-main">
+            <span class="badge">17</span>
+            <div>
+              <h1>FAB &amp; Toast UI 컴포넌트</h1>
+              <p class="app-subtitle">
+                실무에서 자주 보는 <strong>플로팅 액션 버튼(FAB)</strong> 과
+                <strong>Toast 알림</strong> 을 직접 만들어 보면서,
+                HTML / CSS / JS 가 어떻게 협업하는지 눈으로 확인합니다.
+              </p>
+            </div>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" data-nav="prev">이전 슬라이드</button>
+            <button class="btn btn-primary" data-nav="next">다음 슬라이드</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-inner">
+        <div class="layout-main">
+          <aside class="sidebar">
+            <div class="sidebar-title">
+              <span>슬라이드 목록</span>
+            </div>
+            <div data-role="slide-sidebar"></div>
+          </aside>
+
+          <section class="main-panel">
+            <article class="card">
+              <div class="pill-heading">
+                <span>이 슬라이드에서 알게 될 것</span>
+              </div>
+              <ul class="concept-list">
+                <li>FAB 버튼을 화면 오른쪽 아래에 <strong>고정 배치</strong> 하는 방법.</li>
+                <li>Toast 알림을 <strong>잠깐 나타났다가 사라지게</strong> 만드는 방법.</li>
+                <li>디자인(CSS)과 동작(JS)을 분리해서 생각하는 연습.</li>
+              </ul>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">1. 화면에 떠 있는 플로팅 버튼 (FAB)</div>
+              <p class="subtext">
+                아래 오른쪽 하단의 + 버튼이 바로 FAB 입니다.
+                모바일 메일 앱, 메모 앱에서 “새로 만들기” 버튼으로 많이 볼 수 있는 패턴입니다.
+              </p>
+
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <p style="font-size: 13px; color: var(--text-muted)">
+                    이 영역은 미니 앱의 내용이 들어갈 자리라고 생각하면 됩니다.
+                    FAB 는 내용과는 별도로, 화면 오른쪽 아래에 항상 떠 있습니다.
+                    지금은 FAB 를 눌렀을 때 Toast 알림이 뜨도록 연결해 두었습니다.
+                  </p>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="html">HTML</button>
+                      <button class="code-tab" type="button" data-code-tab="css">CSS</button>
+                      <button class="code-tab" type="button" data-code-tab="js">JS</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">FAB 버튼이 어떻게 구현되어 있는지 세 파일을 나눠서 봅니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="html">
+                      <pre><code>&lt;!-- slide-17-fab-toast.html 안쪽 --&gt;
+
+&lt;button class="fab" type="button"&gt;+&lt;/button&gt;</code></pre>
+                    </div>
+                    <div class="code-block" data-lang="css">
+                      <pre><code>.fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: white;
+}</code></pre>
+                    </div>
+                    <div class="code-block" data-lang="js">
+                      <pre><code>// ui-fab-toast.js 안쪽
+
+window.showToast = showToast; // 전역으로 노출
+
+document.addEventListener("DOMContentLoaded", () =&gt; {
+  const fab = document.querySelector(".fab");
+  if (fab) {
+    fab.addEventListener("click", () =&gt; {
+      showToast("할 일을 추가해볼까요?");
+    });
+  }
+});</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card-muted">
+              <div class="section-title">2. Toast 알림이 잠깐 나타났다가 사라지게 하기</div>
+              <p class="subtext">
+                Toast 는 “잠깐 안내”를 보여주는 UI 입니다.
+                화면을 완전히 가리지 않고, 2~3초 후에 자연스럽게 사라지는 것이 포인트입니다.
+              </p>
+
+              <div class="demo-area" style="margin-top: 10px">
+                <div class="demo-surface">
+                  <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px">
+                    지금 FAB 를 여러 번 눌러 보면서, Toast 가 쌓였다가 사라지는 모습을 관찰해 보세요.
+                    개발자 도구에서 Elements 탭을 열어, 토스트 DOM 이 생성/삭제되는 것도 함께 볼 수 있습니다.
+                  </p>
+                  <button class="btn btn-primary" type="button" onclick="showToast('지금도 토스트 알림을 만들고 있습니다 🙂')">
+                    토스트 테스트
+                  </button>
+                </div>
+
+                <div class="code-panel" data-code-panel>
+                  <div class="code-panel-header">
+                    <div class="code-tabs">
+                      <button class="code-tab is-active" type="button" data-code-tab="js-toast">Toast JS</button>
+                      <button class="code-tab" type="button" data-code-tab="css-toast">Toast CSS</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted)">setTimeout 으로 자동으로 사라지게 만드는 부분에 주목합니다.</span>
+                  </div>
+                  <div class="code-body">
+                    <div class="code-block is-active" data-lang="js-toast">
+                      <pre><code>export function showToast(message) {
+  ensureToastContainer();
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.innerHTML = `
+    &lt;div class="toast-dot"&gt;&lt;/div&gt;
+    &lt;div&gt;${message}&lt;/div&gt;
+  `;
+  toastContainer.appendChild(toast);
+
+  requestAnimationFrame(() =&gt; {
+    toast.classList.add("is-active");
+  });
+
+  setTimeout(() =&gt; {
+    toast.classList.remove("is-active");
+    setTimeout(() =&gt; toast.remove(), 220);
+  }, 2500);
+}</code></pre>
+                    </div>
+                    <div class="code-block" data-lang="css-toast">
+                      <pre><code>.toast {
+  min-width: 220px;
+  max-width: 360px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.toast.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="question-footer">
+                  다음 슬라이드에서는, 지금 만든 FAB / Toast 를 포함해서
+                  하나의 작은 <strong>미니 프로젝트(ToDo 앱)</strong> 로 이어 붙여 보겠습니다.
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <button class="fab" type="button" onclick="showToast('할 일을 추가해볼까요?')">+</button>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        buildSidebar("slide-17-fab-toast.html");
+        setupPrevNext("slide-17-fab-toast.html");
+      });
+    </script>
+  </body>
+</html>
+
